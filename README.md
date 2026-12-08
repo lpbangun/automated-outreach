@@ -11,16 +11,20 @@ flowchart TD
     B --> D[X research bot: Luna max]
     C --> E[Coordinator: reconcile and freeze evidence]
     D --> E
-    E --> F[Dedicated writer: Sol medium]
-    F --> G[Coordinator: facts and voice edit]
+    E --> V[Voice brief: hook, sender fact, ask, own past sends]
+    V --> F[Dedicated writer: Sol medium, 3 variants + lint]
+    F --> G[Coordinator: fact check only]
     G --> H[Independent critique: Astra low]
     H --> I{Material issue?}
     I -- Yes --> J[Targeted research or rewrite]
     J --> G
     I -- No --> K[Final report + unsent draft]
+    K --> L[Sender edits and sends]
+    L --> M[log-edit: draft vs sent]
+    M --> V
 ```
 
-Lead with the role or purpose, connect one supported piece of experience, offer one practical contribution, and make one simple ask. Validate the need before proposing automation.
+Open with the recipient and a real reaction to something they did, connect one supported fact about the sender, and make one ask they can answer in a line. The [voice spec](references/voice.md) sets channel lengths and lists the AI tells that `scripts/voice.py lint` rejects. Every draft the sender edits before sending can be logged with `voice.py log-edit`; the share sent nearly unchanged is the skill's quality metric, and the sender's own sent messages become the writer's examples.
 
 ## Install and use
 
@@ -37,6 +41,7 @@ The multi-agent flow uses the preferred models above when available and authoriz
 
 ```sh
 python3 scripts/outreach.py --help
+python3 scripts/voice.py --help
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 

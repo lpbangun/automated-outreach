@@ -20,19 +20,19 @@ Return confirmed account or no corroborated account, bounded search coverage/exc
 
 ## Dedicated writer — Sol medium
 
-Input: one frozen evidence brief: purpose/role, sender facts and gaps, recipient relevance/authority limits, supported hook, application status if relevant, proposed small artifact, preferred channel/holds and voice constraints.
+Input: a voice brief only. Recipient name and role; the hook quoted exactly with its date and URL; one or two sender facts that make the hook relevant; what the sender wants (role applied for, advice, intro); channel; up to three of the sender's own sent messages for that channel. Do not pass holds, caveats, source lists, verification status or research history. The writer mirrors the register of its input, and compliance text produces hedged drafts.
 
-Write one role/purpose-first draft by default. Connect a concrete recipient responsibility to accurate sender evidence and one small proposed contribution. Use short paragraphs and one low-effort ask to share the artifact. Validate the problem rather than claim it exists. Keep controls, citations and channel limitations in the report, while preserving factual/proposal accuracy in the message. Length should fit the requested channel; do not treat a particular experiment's word limit as universal.
+Read [voice spec](voice.md). Write three variants that take different angles on the hook. Each has a first line about the recipient with a real reaction, one sender fact with a number or name, and one ask answerable in a line. Run `voice.py lint` on each and fix failures before returning. Return the three variants and one line per variant on its angle. Length follows the channel table in the voice spec.
 
-## Coordinator edit
+## Coordinator fact check
 
-Reconcile source truth and newer-versus-stale application facts. Keep adjacent experience distinct from formal system/HR ownership. Improve voice without introducing unsupported claims. Check an existing checklist/FAQ/process before prescribing software. In a concept artifact, define a sample path, owner, proposed baseline and stop/revise criterion; none is an achieved metric. Route material gaps to the correct researcher or writer.
+Reconcile source truth and newer-versus-stale application facts. Keep adjacent experience distinct from formal system/HR ownership. Correct or delete a false clause; never add qualifiers or caveats to the message itself. Voice problems go back to the writer. Check an existing checklist/FAQ/process before prescribing software. In a concept artifact, define a sample path, owner, proposed baseline and stop/revise criterion; none is an achieved metric. Route material gaps to the correct researcher or writer.
 
 ## Independent critic — Astra low
 
 Input: final candidate drafts/reports and necessary evidence. In an experiment, use neutral randomized writer labels and withhold the decoding key until judgments lock.
 
-Assess factual accuracy, recipient relevance, useful contribution, readable voice, bounded ask and honest proposal/channel limits. Flag unsupported title/authority, stale evidence, inferred problems, invented experience and contradictory channel findings. Recommend specific edits and targeted research; distinguish blocking issues from preferences. State source/image inspection limits. A score is editorial judgment, not a response prediction.
+Assess factual accuracy, recipient relevance, useful contribution, bounded ask and honest proposal/channel limits. For voice, read each variant as the recipient skimming on a phone for five seconds: does line 1 prove a person wrote this to them, which exact phrase sounds generated (quote it), and would you reply. Pick one variant. Lint results are a floor, not a pass. Flag unsupported title/authority, stale evidence, inferred problems, invented experience and contradictory channel findings. Recommend specific edits and targeted research; distinguish blocking issues from preferences. State source/image inspection limits. A score is editorial judgment, not a response prediction.
 
 ## Evidence brief / handoff
 
