@@ -21,7 +21,7 @@ Lead with them, not with "I". The sender's role or purpose can come in line 2.
 
 | Channel | Hard limit | Target | Notes |
 |---|---|---|---|
-| LinkedIn connection note | 200 chars (free), 300 (Premium) | 140–200 chars | Hook plus who you are. Asking for a call here reads as a pitch. |
+| LinkedIn connection note | 200 chars (free), 300 (Premium) | 140–300 chars | After an application, opening with the role applied for is fine. Close with a fit check ("Is this the profile you're looking for?"), not "Can we connect?". |
 | LinkedIn DM or InMail | 120 words | 40–90 words | Two or three short paragraphs. |
 | Email | 125 words body | 50–110 words, 3–5 sentences | Subject 1–4 words, lowercase, no colon, no "opportunity". |
 | X DM | 280 chars | 1–3 sentences | Read as a reply to something they posted. Casual register. |
@@ -68,6 +68,9 @@ The weak version proves the sender read something. The strong one proves they th
 If the hook is older than 90 days, say so plainly ("your talk last spring") or pick another one. Don't pretend it is fresh.
 
 ## Job-search specifics
+
+- Name proof as the kind of thing it is, in the sender's own vocabulary, not as a hedge. If the sender calls a project "generative UI learning modules", don't downgrade it to "a prototype" or "a demo". Keep a short approved list of how each piece of sender work is named, and use those names verbatim. Never upgrade past what that list says.
+- Close with a question the recipient can answer about fit, such as whether this is the profile they're hiring for. "Can we connect?" and "Open to connecting?" ask for nothing and get edited out.
 
 - Say what you want in plain words by line 2 or 3. People read vagueness as a hidden ask. "I applied for the PM role" or "I'm looking at PM roles on your team" is fine.
 - Don't offer a deliverable ("I put together a short analysis of your onboarding") in a first touch unless it already exists and links in one click. Offers of future work read as homework for the recipient.

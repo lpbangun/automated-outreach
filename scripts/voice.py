@@ -104,8 +104,10 @@ def lint(text, channel):
     size = chars if 'target_chars' in spec else words
     if not lo <= size <= hi:
         warn.append({'rule': 'target_length', 'text': f'{size} outside {lo}-{hi}'})
-    if sents and re.match(r"\s*(hi|hey|hello|dear)?\s*\w*,?\s*i\b", sents[0], re.I):
+    if channel != 'linkedin_note' and sents and re.match(r"\s*(hi|hey|hello|dear)?\s*\w*,?\s*i\b", sents[0], re.I):
         warn.append({'rule': 'opens_with_i', 'text': 'first line is about the sender; lead with them'})
+    if re.search(r"\b(can we|open to|be open to) connect(ing)?\?", text, re.I):
+        warn.append({'rule': 'empty_ask', 'text': 'ask to connect asks for nothing; close with a fit check'})
     i_starts = sum(1 for s in sents if re.match(r"\s*i\b", s, re.I))
     if i_starts >= 3:
         warn.append({'rule': 'i_heavy', 'text': f'{i_starts} sentences start with I'})
