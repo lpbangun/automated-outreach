@@ -65,6 +65,7 @@ DASH = re.compile(r'[—–]| -- ')
 SENTENCE = re.compile(r'[^.!?\n]+[.!?]?')
 WORD = re.compile(r"[A-Za-z0-9'’]+")
 URL = re.compile(r'https?://\S+')
+GREETING = re.compile(r'\s*(hi|hey|hello|dear)\b[^,.!?\n]{0,40},?\s*', re.I)
 SIGNOFF = re.compile(r'\n\s*(best|best regards|kind regards|regards|warm regards|cheers|sincerely|thanks|thank you)[,!.]?\s*\n', re.I)
 
 
@@ -104,7 +105,8 @@ def lint(text, channel):
     size = chars if 'target_chars' in spec else words
     if not lo <= size <= hi:
         warn.append({'rule': 'target_length', 'text': f'{size} outside {lo}-{hi}'})
-    if channel != 'linkedin_note' and sents and re.match(r"\s*(hi|hey|hello|dear)?\s*\w*,?\s*i\b", sents[0], re.I):
+    body = [s for s in sents if not GREETING.fullmatch(s)]
+    if channel != 'linkedin_note' and body and re.match(r"\s*(?:(?:hi|hey|hello|dear)\b[^,\n]*,\s*)?i\b", body[0], re.I):
         warn.append({'rule': 'opens_with_i', 'text': 'first line is about the sender; lead with them'})
     if re.search(r"\b(can we|open to|be open to) connect(ing)?\?", text, re.I):
         warn.append({'rule': 'empty_ask', 'text': 'ask to connect asks for nothing; close with a fit check'})

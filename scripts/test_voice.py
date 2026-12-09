@@ -63,6 +63,11 @@ class LintTests(unittest.TestCase):
         self.assertTrue({'dash', 'questions', 'formatting', 'signoff'} <= rules)
         self.assertNotIn('signoff', {f['rule'] for f in v.lint('Short note about routing.\n\nBest,\nAlex', 'email')['fail']})
 
+    def test_greeting_is_not_an_i_opener(self):
+        email = 'Hi Sejal,\n\nYour posting calls out the onboarding handoff. I built a demo for that.\n\nLogani'
+        self.assertNotIn('opens_with_i', {w['rule'] for w in v.lint(email, 'email')['warn']})
+        self.assertIn('opens_with_i', {w['rule'] for w in v.lint('Hi Sam, I built a demo. Your team ships fast.', 'email')['warn']})
+
     def test_rhythm_and_i_warnings(self):
         flat = 'I built the tool here. I ran the team here. I wrote the docs here. I shipped the app here.'
         warns = {w['rule'] for w in v.lint(flat, 'linkedin_dm')['warn']}
